@@ -121,7 +121,6 @@ def direct_shoot(
     shoot_dir = CHARACTERS_DIR / character_name / f"{shoot_type}_{timestamp}"
     shoot_dir.mkdir(parents=True, exist_ok=True)
 
-    fal_key = os.environ.get("FAL_KEY")
     image_paths = []
 
     for i in range(1, scene_count + 1):
@@ -132,106 +131,144 @@ def direct_shoot(
             location=location,
             scene_index=i,
         )
-
-        if fal_key:
-            img_path = _generate_image(
-                prompt=prompt,
-                shoot_dir=shoot_dir,
-                scene_index=i,
-                shoot_type=shoot_type,
-            )
-        else:
-            logger.warning(
-                "FAL_KEY not set — dry-run mode. "
-                "No image generated for scene %d.", i
-            )
-            img_path = str(shoot_dir / f"scene_{i:03d}_STUB.jpg")
-
+        img_path = _generate_image(prompt=prompt, shoot_dir=shoot_dir, scene_index=i)
         image_paths.append(img_path)
         logger.info("Scene %d/%d: %s", i, scene_count, img_path)
 
-    # Save shoot manifest
     _save_shoot_manifest(
         shoot_dir=shoot_dir,
         character=character,
         shoot_type=shoot_type,
         image_paths=image_paths,
-        dry_run=fal_key is None,
+        dry_run=False,
     )
 
     return image_paths
 
 
-def _generate_image_pollinations(
-    prompt: str,
-    shoot_dir: Path,
-    scene_index: int,
-) -> str:
-    """Fallback image generation via Pollinations.ai (free, no API key)."""
+# ── Provider chain (free-first, paid-last) ────────────────────────────────────
+# Add new free providers here. Each must accept (prompt, path) and raise on failure.
+
+def _try_pollinations(prompt: str, img_path: Path) -> None:
+    """Pollinations.ai — free, no key, Flux model."""
     import urllib.parse
     import urllib.request
-
     encoded = urllib.parse.quote(prompt)
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&model=flux&nologo=true"
-    img_path = shoot_dir / f"scene_{scene_index:03d}.jpg"
-
+    url = (f"https://image.pollinations.ai/prompt/{encoded}"
+           f"?width=1280&height=720&model=flux&nologo=true&enhance=false")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=90) as resp:
-        with open(img_path, "wb") as f:
-            f.write(resp.read())
-
-    from watermark import watermark
-    watermark(str(img_path))
-    return str(img_path)
+        img_path.write_bytes(resp.read())
 
 
-def _generate_image(
-    prompt: str,
-    shoot_dir: Path,
-    scene_index: int,
-    shoot_type: str,
-) -> str:
-    """Generate image via fal.ai, falling back to Pollinations.ai on balance errors."""
-    # Try fal.ai first
-    try:
-        import fal_client  # type: ignore
-        import requests
+def _try_huggingface(prompt: str, img_path: Path) -> None:
+    """Hugging Face Inference API — free tier (HF_TOKEN optional, works without for many models)."""
+    import urllib.request
+    import json as _json
+    hf_token = os.environ.get("HF_TOKEN", "")
+    # SDXL-Turbo: fast, high quality, free tier
+    api_url = "https://api-inference.huggingface.co/models/stabilityai/sdxl-turbo"
+    headers = {"Content-Type": "application/json"}
+    if hf_token:
+        headers["Authorization"] = f"Bearer {hf_token}"
+    body = _json.dumps({"inputs": prompt, "parameters": {"num_inference_steps": 4}}).encode()
+    req = urllib.request.Request(api_url, data=body, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = resp.read()
+    if len(data) < 1000:
+        raise RuntimeError(f"HuggingFace returned unexpectedly small response ({len(data)} bytes) — likely rate-limited")
+    img_path.write_bytes(data)
 
-        result = fal_client.subscribe(
-            "fal-ai/flux/dev",
-            arguments={
-                "prompt": prompt,
-                "image_size": "landscape_16_9",
-                "num_inference_steps": 28,
-                "guidance_scale": 3.5,
-                "num_images": 1,
-                "safety_tolerance": "2",
-            },
+
+def _try_prodia(prompt: str, img_path: Path) -> None:
+    """Prodia.com — free tier, no key required for SD models."""
+    import urllib.request
+    import urllib.parse
+    import json as _json
+    import time
+    params = urllib.parse.urlencode({
+        "model": "sdxl",
+        "prompt": prompt,
+        "negative_prompt": "underage, minor, ugly, blurry",
+        "steps": 20,
+        "cfg_scale": 7,
+        "width": 1024,
+        "height": 576,
+    })
+    gen_url = f"https://api.prodia.com/v1/sdxl/generate?{params}"
+    req = urllib.request.Request(gen_url, headers={"accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        job = _json.loads(r.read())
+    job_id = job.get("job")
+    if not job_id:
+        raise RuntimeError(f"Prodia: no job ID in response: {job}")
+    # Poll for result
+    for _ in range(30):
+        time.sleep(3)
+        status_req = urllib.request.Request(
+            f"https://api.prodia.com/v1/job/{job_id}",
+            headers={"accept": "application/json"},
         )
-        image_url = result["images"][0]["url"]
-        img_path = shoot_dir / f"scene_{scene_index:03d}.jpg"
+        with urllib.request.urlopen(status_req, timeout=15) as r:
+            status = _json.loads(r.read())
+        if status.get("status") == "succeeded":
+            img_url = status["imageUrl"]
+            dl_req = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(dl_req, timeout=60) as r:
+                img_path.write_bytes(r.read())
+            return
+        if status.get("status") == "failed":
+            raise RuntimeError("Prodia job failed")
+    raise RuntimeError("Prodia job timed out")
 
-        resp = requests.get(image_url, timeout=60)
-        resp.raise_for_status()
-        with open(img_path, "wb") as f:
-            f.write(resp.content)
 
-        from watermark import watermark
-        watermark(str(img_path))
-        return str(img_path)
+def _try_fal(prompt: str, img_path: Path) -> None:
+    """fal.ai — paid, used only if FAL_KEY is set and has balance."""
+    fal_key = os.environ.get("FAL_KEY")
+    if not fal_key:
+        raise RuntimeError("FAL_KEY not set")
+    import fal_client  # type: ignore
+    import requests as _requests
+    result = fal_client.subscribe(
+        "fal-ai/flux/dev",
+        arguments={
+            "prompt": prompt,
+            "image_size": "landscape_16_9",
+            "num_inference_steps": 28,
+            "guidance_scale": 3.5,
+            "num_images": 1,
+            "safety_tolerance": "2",
+        },
+    )
+    image_url = result["images"][0]["url"]
+    resp = _requests.get(image_url, timeout=60)
+    resp.raise_for_status()
+    img_path.write_bytes(resp.content)
 
-    except Exception as fal_exc:  # noqa: BLE001
-        err_str = str(fal_exc).lower()
-        if "balance" in err_str or "403" in err_str or "locked" in err_str or "forbidden" in err_str:
-            logger.warning("fal.ai balance exhausted — falling back to Pollinations.ai for scene %d", scene_index)
-            try:
-                return _generate_image_pollinations(prompt, shoot_dir, scene_index)
-            except Exception as poll_exc:  # noqa: BLE001
-                logger.error("Pollinations fallback also failed for scene %d: %s", scene_index, poll_exc)
-        else:
-            logger.error("Image generation failed for scene %d: %s", scene_index, fal_exc)
 
-        return str(shoot_dir / f"scene_{scene_index:03d}_FAILED.jpg")
+# Provider chain — tried in order, first success wins
+PROVIDERS = [
+    ("pollinations", _try_pollinations),
+    ("huggingface",  _try_huggingface),
+    ("prodia",       _try_prodia),
+    ("fal",          _try_fal),
+]
+
+
+def _generate_image(prompt: str, shoot_dir: Path, scene_index: int) -> str:
+    """Try each provider in order until one succeeds. Free providers first."""
+    img_path = shoot_dir / f"scene_{scene_index:03d}.jpg"
+    for name, fn in PROVIDERS:
+        try:
+            fn(prompt, img_path)
+            logger.info("scene %d — generated via %s", scene_index, name)
+            from watermark import watermark
+            watermark(str(img_path))
+            return str(img_path)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("scene %d — %s failed: %s — trying next provider", scene_index, name, exc)
+    logger.error("scene %d — all providers failed", scene_index)
+    return str(shoot_dir / f"scene_{scene_index:03d}_FAILED.jpg")
 
 
 def _save_shoot_manifest(
