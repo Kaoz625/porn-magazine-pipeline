@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.nyctailblazers.pm-agent</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/homebrew/bin/python3</string>
+        <string>/Users/markususche/Documents/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/agent.py</string>
+        <string>--loop</string>
+        <string>--interval</string>
+        <string>3600</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/markususche/Documents/NYCTailblazers/Projects/magazine/porn-magazine-pipeline</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/markususche/Documents/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/agent.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/markususche/Documents/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/agent.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StartInterval</key>
+    <integer>3600</integer>
+
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
