@@ -1,0 +1,17 @@
+{
+  "name": "Nova",
+  "description": "adult woman, 28, dark wavy hair, warm caramel skin, NYC resident, Brooklyn",
+  "age": 28,
+  "all_characters_are_adult": true,
+  "ny_ai_disclosure": "AI-generated content. All characters are fictional adults created by AI. 18+ only. Not based on any real person.",
+  "created_at": "2026-05-04T04:00:31.488493Z",
+  "pipeline": "porn-magazine-pipeline",
+  "synthetic": true,
+  "reference_images": [
+    "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_01_STUB.jpg",
+    "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_02_STUB.jpg",
+    "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_03_STUB.jpg",
+    "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_04_STUB.jpg"
+  ],
+  "dry_run": true
+}

@@ -37,7 +37,7 @@ DEFAULT_SCENES = (
 DEFAULT_OUTPUT_DIR = SCRIPT_DIR / "outputs"
 PROGRESS_LOG = DEFAULT_OUTPUT_DIR / "batch_progress.json"
 
-RATE_DELAY = 3.0   # seconds between requests per worker thread
+RATE_DELAY = 12.0  # seconds between requests per worker thread (Pollinations rate limit)
 MIN_IMAGE_BYTES = 5 * 1024  # 5 KB — files smaller than this are considered bad
 
 # ── Thread-safe globals ───────────────────────────────────────────────────────
@@ -58,14 +58,31 @@ def tprint(msg: str) -> None:
 # ── Provider implementations ──────────────────────────────────────────────────
 
 def _try_pollinations(prompt: str, path: Path) -> None:
-    """Pollinations.ai — free, no key required."""
+    """Pollinations.ai — free, no key required. Retries on 429 with backoff."""
     url = (
         f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}"
-        f"?width=1280&height=720&model=flux&nologo=true"
+        f"?width=1280&height=720&model=flux&nologo=true&seed={int(time.time())}"
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        path.write_bytes(r.read())
+    delays = [30, 90, 180]
+    for attempt, wait in enumerate([0] + delays):
+        if wait:
+            time.sleep(wait)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+            if len(data) < 1000:
+                raise RuntimeError(f"Response too small ({len(data)} bytes)")
+            path.write_bytes(data)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < len(delays):
+                continue
+            raise
+        except Exception:
+            if attempt < len(delays):
+                continue
+            raise
 
 
 def _try_nvidia(prompt: str, path: Path) -> None:

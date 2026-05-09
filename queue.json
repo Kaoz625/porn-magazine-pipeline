@@ -5,6 +5,170 @@
     "shoot_type": "editorial",
     "count": 5,
     "queued_at": "2026-05-04T03:56:19.703624+00:00",
-    "status": "pending"
+    "status": "failed",
+    "started_at": "2026-05-04T04:00:25.222754+00:00",
+    "finished_at": "2026-05-04T04:00:25.231060+00:00",
+    "result": {
+      "error": "Character 'Nova' not found. Run: python main.py character create --name 'Nova' ..."
+    }
+  },
+  {
+    "type": "character_create",
+    "name": "Nova",
+    "description": "adult woman, 28, dark wavy hair, warm caramel skin, NYC resident, Brooklyn",
+    "age": 28,
+    "queued_at": "2026-05-04T04:00:31.234796+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:00:31.486002+00:00",
+    "finished_at": "2026-05-04T04:00:31.489264+00:00",
+    "result": {
+      "name": "Nova",
+      "description": "adult woman, 28, dark wavy hair, warm caramel skin, NYC resident, Brooklyn",
+      "age": 28,
+      "all_characters_are_adult": true,
+      "ny_ai_disclosure": "AI-generated content. All characters are fictional adults created by AI. 18+ only. Not based on any real person.",
+      "created_at": "2026-05-04T04:00:31.488493Z",
+      "pipeline": "porn-magazine-pipeline",
+      "synthetic": true,
+      "reference_images": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_01_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_02_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_03_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/ref_04_STUB.jpg"
+      ],
+      "dry_run": true
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "editorial",
+    "count": 5,
+    "queued_at": "2026-05-04T04:00:37.641262+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:00:37.881123+00:00",
+    "finished_at": "2026-05-04T04:00:37.886812+00:00",
+    "result": {
+      "scenes": 5,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_040037/scene_001_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_040037/scene_002_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_040037/scene_003_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_040037/scene_004_STUB.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_040037/scene_005_STUB.jpg"
+      ]
+    }
+  },
+  {
+    "type": "editorial",
+    "character": "Nova",
+    "theme": "NYC after dark",
+    "words": 500,
+    "mode": "feature",
+    "queued_at": "2026-05-04T04:04:59.686238+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:04:59.968603+00:00",
+    "finished_at": "2026-05-04T04:05:21.356128+00:00",
+    "result": {
+      "headline": "Nova After Midnight: Our AI Muse Finds the Pulse of the City That Never Sleeps",
+      "intro": "She exists at the intersection of imagination and algorithm \u2014 Nova, our fully fictional AI-generated character, brought to vivid life through the art of digital storytelling. This month, we sent our synthetic siren into the electric labyrinth of New York after dark, and what she found there was nothing short of illuminating.",
+      "body": "Nova doesn't sleep. Not because she can't \u2014 but because Brooklyn at 2 a.m. makes the very concept feel like a waste of perfectly good living.\n\nShe is, let us be transparent with you, a creation of pure imagination: an AI-generated fictional persona conjured for the purpose of art, fantasy, and the kind of sophisticated storytelling this magazine has always championed. She is not real. And yet, standing at the edge of the Williamsburg Bridge with dark wavy hair catching the river wind and caramel skin glowing amber under the bridge lights, she feels realer than most things.\n\nNova is twenty-eight in the way that only fiction can make twenty-eight feel \u2014 fully formed, unhurried, knowing. She moved to Brooklyn, in the story we've built around her, three years ago from somewhere warmer and slower, and the city has been remaking her ever since.\n\nHer evenings begin late, the way evenings should. A glass of natural wine at a candlelit bar on Bedford Avenue where the bartender knows her order and the playlist never repeats. She leans against the zinc counter, one elbow down, watching the room with the particular attention of someone who finds human behavior genuinely fascinating rather than exhausting. This is one of Nova's most endearing qualities \u2014 our AI muse was designed with curiosity at her core.\n\nFrom there, the night opens like a flower. A jazz basement in Bed-Stuy where the music runs until four and the air smells of cedar and cigarettes snuck in from the alley. A rooftop in Bushwick where someone has strung lights between water towers and the Manhattan skyline sits in the distance like a fever dream you'd be sorry to wake from. Nova moves through these spaces with the ease of someone who has made peace with belonging everywhere and nowhere simultaneously \u2014 which is, when you consider it, the essential condition of New York City itself.\n\nWhat our fictional AI character captures, in the way only a carefully imagined persona can, is the specific ache and electricity of urban nightlife \u2014 the way a city of millions can make you feel profoundly, deliciously alone, and then, in the next moment, utterly connected to every breathing soul on the island.\n\nShe'll be home before the sky lightens, climbing the stairs of her Greenpoint walk-up, boots in hand so as not to wake the neighbors. On her fire escape, she'll sit for a while longer, coffee in hand, watching Brooklyn come back to life.\n\nNova is fiction. But the city she moves through is magnificently, mercilessly real.",
+      "pull_quote": "She moves through these spaces with the ease of someone who has made peace with belonging everywhere and nowhere simultaneously \u2014 which is, when you consider it, the essential condition of New York City itself.",
+      "character": "Nova",
+      "disclaimer": "\n\n---\n*AI-generated fictional content. All characters are fictional adults created by AI. Not based on any real person. 18+ only.*",
+      "all_characters_are_adult": true,
+      "ny_ai_disclosure": "AI-generated content. All characters are fictional adults created by AI. 18+ only. Not based on any real person."
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "boudoir",
+    "count": 5,
+    "queued_at": "2026-05-04T04:07:07.735604+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:07:08.045510+00:00",
+    "finished_at": "2026-05-04T04:07:09.427154+00:00",
+    "result": {
+      "scenes": 5,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_040708/scene_001_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_040708/scene_002_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_040708/scene_003_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_040708/scene_004_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_040708/scene_005_FAILED.jpg"
+      ]
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "editorial",
+    "count": 2,
+    "queued_at": "2026-05-04T04:32:28.800339+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:32:29.105203+00:00",
+    "finished_at": "2026-05-04T04:34:01.218229+00:00",
+    "result": {
+      "scenes": 2,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043229/scene_001_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043229/scene_002_FAILED.jpg"
+      ]
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "editorial",
+    "count": 3,
+    "queued_at": "2026-05-04T04:34:19.563143+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:34:19.939172+00:00",
+    "finished_at": "2026-05-04T04:35:31.220673+00:00",
+    "result": {
+      "scenes": 3,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043419/scene_001_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043419/scene_002_FAILED.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043419/scene_003_FAILED.jpg"
+      ]
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "editorial",
+    "count": 3,
+    "queued_at": "2026-05-04T04:36:12.144671+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:36:12.413338+00:00",
+    "finished_at": "2026-05-04T04:36:14.783155+00:00",
+    "result": {
+      "scenes": 3,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043612/scene_001.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043612/scene_002.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/editorial_20260504_043612/scene_003.jpg"
+      ]
+    }
+  },
+  {
+    "type": "shoot",
+    "character": "Nova",
+    "shoot_type": "boudoir",
+    "count": 3,
+    "queued_at": "2026-05-04T04:52:01.783639+00:00",
+    "status": "done",
+    "started_at": "2026-05-04T04:52:02.144029+00:00",
+    "finished_at": "2026-05-04T04:55:03.107620+00:00",
+    "result": {
+      "scenes": 3,
+      "paths": [
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_045202/scene_001.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_045202/scene_002.jpg",
+        "/Users/markususche/Syncthing/Brain/Markus Brain/NYCTailblazers/Projects/magazine/porn-magazine-pipeline/characters/Nova/boudoir_20260504_045202/scene_003.jpg"
+      ]
+    }
   }
 ]

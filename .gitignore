@@ -1,1 +1,21 @@
+# Secrets
 .env
+*.env
+.env.*
+
+# Generated images — 111MB, kept out of git
+# Stored at: r2://porn-magazine-images/outputs/
+outputs/
+
+# Build artifacts / caches
+__pycache__/
+*.pyc
+*.pyo
+Practical-RIFE/
+Wan2.1/
+agent.log
+batch_progress.json
+
+# Claude/OMC state
+.claude/
+.omc/
